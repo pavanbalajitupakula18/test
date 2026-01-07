@@ -1,0 +1,853 @@
+ 
+/* ===============================
+   GLOBAL
+================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+ 
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fb;
+}
+ 
+/* ===============================
+   SIDEBAR
+================================ */
+.sidebar {
+  width: 220px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 20px;
+}
+ 
+.sidebar h2 {
+  margin-bottom: 30px;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: #374151;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+ 
+.nav-item a {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+ 
+.nav-item.active {
+  background-color: #eef4ff;
+  color: #2563eb;
+  font-weight: 700;
+}
+ 
+.nav-item:hover {
+  background: #eef4ff;
+  color: #2563eb;
+}
+ 
+.nav-item i {
+  color: #6b7280;
+}
+ 
+.nav-item:hover i,
+.nav-item.active i {
+  color: #2563eb;
+}
+ 
+/* ===============================
+   MAIN / TOP BAR
+================================ */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+ 
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+ 
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+ 
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #dbe7ff;
+  color: #1e40af;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+ 
+/* ===============================
+   CONTENT
+================================ */
+.content {
+  padding: 25px;
+}
+ 
+.content h1 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 700;
+}
+ 
+/* ===============================
+   CONTROLS
+================================ */
+.controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+ 
+.controls input,
+.controls select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  min-width: 200px;
+  background: #fff;
+}
+ 
+.create-btn {
+  margin-left: auto;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+ 
+.create-btn:hover {
+  background: #1d4ed8;
+}
+ 
+/* Search box */
+.search-box {
+  position: relative;
+  width: 320px;
+  display: flex;
+  align-items: center;
+}
+ 
+.search-box i {
+  position: absolute;
+  left: 12px;
+  color: #9ca3af;
+  font-size: 16px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+ 
+.search-box input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+ 
+ 
+.search-box input::placeholder {
+  color: #d1d5db;
+}
+ 
+.search-box input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+ 
+/* ===============================
+   TABLE (DESKTOP)
+================================ */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+ 
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #E5E7EB;
+  font-size: 14px;
+  text-align: left;
+}
+ 
+th {
+  background: #f8f9fb;
+  font-weight: 700;
+}
+ 
+/* Zebra striping */
+tbody tr:nth-child(even) {
+  background: #f5f6f8;
+}
+ 
+/* Hover effect */
+tbody tr {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+ 
+tbody tr:hover {
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  background: #eef4ff;
+}
+ 
+/* Date column formatting */
+td:nth-child(6) {
+  font-family: monospace;
+  letter-spacing: 0.4px;
+}
+ 
+/* Delete button */
+td button {
+  background: #EF4444;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+ 
+td button:hover {
+  background: #dc2626;
+}
+ 
+i {
+  padding: 10px;
+}
+ 
+/* ===============================
+   EMPTY STATE
+================================ */
+.empty-state {
+  background: #ffffff;
+  padding: 60px 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+ 
+/* ===============================
+   HAMBURGER MENU
+================================ */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-right: auto;
+}
+ 
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: #1f2937;
+  border-radius: 2px;
+}
+ 
+/* ===============================
+   MOBILE MENU
+================================ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 56px;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+}
+ 
+.mobile-nav-item {
+  padding: 14px 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+}
+ 
+.mobile-nav-item.active {
+  background: #eef4ff;
+  color: #2563eb;
+}
+#searchInput{
+  padding-left: 10%;
+}
+ 
+ 
+ 
+/* ===============================
+   RESPONSIVE BREAKPOINTS
+================================ */
+ 
+/* Extra Small Devices (320px) - Small Phones */
+@media (max-width: 320px) {
+  body {
+    flex-direction: column;
+  }
+ 
+  .sidebar {
+    display: none;
+  }
+ 
+  .hamburger {
+    display: flex;
+  }
+ 
+  .topbar {
+    padding: 10px 15px;
+  }
+ 
+  .content {
+    padding: 12px;
+  }
+ 
+  .content h1 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+ 
+  .controls {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+ 
+  .search-box {
+    width: 100%;
+  }
+ 
+  .search-box input {
+    padding: 8px 10px 8px 36px;
+    font-size: 12px;
+  }
+ 
+  .controls input,
+  .controls select,
+  .create-btn {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+ 
+  .create-btn {
+    margin-left: 0;
+  }
+ 
+  .user-info {
+    font-size: 12px;
+    gap: 8px;
+  }
+ 
+  .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+ 
+  table, thead, tbody, tr, td {
+    display: block;
+  }
+ 
+  thead {
+    display: none;
+  }
+ 
+  tbody tr {
+    background: #ffffff;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    border-left: 4px solid #2563eb;
+  }
+ 
+  tbody tr:hover {
+    transform: none;
+    background: #ffffff;
+    box-shadow: 0 3px 6px rgba(37, 99, 235, 0.15);
+  }
+ 
+  td {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 6px;
+    padding: 4px 0;
+    border: none;
+    font-size: 12px;
+    align-items: center;
+  }
+ 
+  td:last-child {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+ 
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6B7280;
+    font-size: 11px;
+  }
+ 
+  td button {
+    width: 100%;
+    margin-top: 4px;
+    padding: 5px 8px;
+    font-size: 11px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+ 
+  td button:hover {
+    background: #dc2626;
+  }
+}
+ 
+/* Small Devices (375px) - Small to Medium Phones */
+@media (min-width: 321px) and (max-width: 376px) {
+  body {
+    flex-direction: column;
+  }
+ 
+  .sidebar {
+    display: none;
+  }
+ 
+  .hamburger {
+    display: flex;
+  }
+ 
+  .topbar {
+    padding: 12px 16px;
+  }
+ 
+  .content {
+    padding: 15px;
+  }
+ 
+  .content h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 700;
+  }
+ 
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+ 
+  .search-box {
+    width: 100%;
+  }
+ 
+  .search-box input {
+    padding: 9px 10px 9px 36px;
+    font-size: 13px;
+  }
+ 
+  .controls input,
+  .controls select,
+  .create-btn {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+ 
+  .create-btn {
+    margin-left: 0;
+  }
+ 
+  .user-info {
+    font-size: 13px;
+    gap: 8px;
+  }
+ 
+  .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+ 
+  table, thead, tbody, tr, td {
+    display: block;
+  }
+ 
+  thead {
+    display: none;
+  }
+ 
+  tbody tr {
+    background: #ffffff;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    border-left: 4px solid #2563eb;
+  }
+ 
+  tbody tr:hover {
+    transform: none;
+    background: #ffffff;
+    box-shadow: 0 3px 6px rgba(37, 99, 235, 0.15);
+  }
+ 
+  td {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 8px;
+    padding: 6px 0;
+    border: none;
+    font-size: 13px;
+    align-items: center;
+  }
+ 
+  td:last-child {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+ 
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6B7280;
+    font-size: 12px;
+  }
+ 
+  td button {
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 8px;
+    font-size: 11px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+ 
+  td button:hover {
+    background: #dc2626;
+  }
+}
+ 
+/* Medium Devices (425px) - Larger Phones */
+@media (min-width: 376px) and (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+ 
+  .sidebar {
+    display: none;
+  }
+ 
+  .hamburger {
+    display: flex;
+  }
+ 
+  .topbar {
+    padding: 12px 20px;
+  }
+ 
+  .content {
+    padding: 16px;
+  }
+ 
+  .content h1 {
+    font-size: 22px;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+ 
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+ 
+  .search-box {
+    width: 100%;
+  }
+ 
+  .search-box input {
+    padding: 9px 10px 9px 36px;
+    font-size: 13px;
+  }
+ 
+  .controls input,
+  .controls select,
+  .create-btn {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+ 
+  .create-btn {
+    margin-left: 0;
+  }
+ 
+  .user-info {
+    font-size: 14px;
+    gap: 8px;
+  }
+ 
+  .avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+ 
+  table, thead, tbody, tr, td {
+    display: block;
+  }
+ 
+  thead {
+    display: none;
+  }
+ 
+  tbody tr {
+    background: #ffffff;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    border-left: 4px solid #2563eb;
+  }
+ 
+  tbody tr:hover {
+    transform: none;
+    background: #ffffff;
+    box-shadow: 0 3px 6px rgba(37, 99, 235, 0.15);
+  }
+ 
+  td {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 8px;
+    padding: 6px 0;
+    border: none;
+    font-size: 14px;
+    align-items: center;
+  }
+ 
+  td:last-child {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+ 
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6B7280;
+    font-size: 12px;
+  }
+ 
+  td button {
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+ 
+  td button:hover {
+    background: #dc2626;
+  }
+}
+ 
+/* Tablets (768px) - iPad and similar */
+/* @media (min-width: 426px) and (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+ 
+  .sidebar {
+    display: none;
+  }
+ 
+  .hamburger {
+    display: flex;
+  }
+ 
+  .controls {
+    flex-direction: column;
+  }
+ 
+  .controls input,
+  .controls select,
+  .create-btn {
+    width: 100%;
+  }
+ 
+  table, thead, tbody, tr, td {
+    display: block;
+  }
+ 
+  thead {
+    display: none;
+  }
+ 
+  tbody tr {
+    background: #ffffff;
+    margin-bottom: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+ 
+  tbody tr:hover {
+    transform: none;
+    background: #ffffff;
+  }
+ 
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border: none;
+  }
+ 
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #6B7280;
+    margin-right: 12px;
+  }
+ 
+  td button {
+    width: auto;
+    margin-top: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+} */
+ 
+/* Extra Large Devices (1440px) - Full Desktop */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  body {
+    flex-direction: row;
+  }
+ 
+  .sidebar {
+    display: block;
+    width: 220px;
+  }
+ 
+  .hamburger {
+    display: none;
+  }
+ 
+  .mobile-menu {
+    display: none;
+  }
+ 
+  .content {
+    padding: 25px;
+  }
+ 
+  .content h1 {
+    font-size: 24px;
+  }
+ 
+  .controls {
+    flex-direction: row;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+ 
+  .search-box {
+    width: 320px;
+  }
+ 
+  .controls input,
+  .controls select {
+    padding: 8px 10px;
+  }
+ 
+  .create-btn {
+    margin-left: auto;
+  }
+ 
+  table {
+    font-size: 14px;
+  }
+ 
+  th, td {
+    padding: 12px;
+  }
+ 
+  tbody tr:hover {
+    transform: scale(1.01);
+    background: #eef4ff;
+}
+}
+ 

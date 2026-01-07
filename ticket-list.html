@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TicketDesk | All Tickets</title>
+ 
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ 
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+ 
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="./Ticket-list.css" />
+</head>
+ 
+<body>
+  <!-- ================= Sidebar (Desktop) ================= -->
+  <aside class="sidebar">
+    <h2><i class="fa-solid fa-ticket"></i> TicketDesk</h2>
+ 
+    <div class="nav-item active">
+      <i class="fa-solid fa-ticket"></i>
+      <a href="ticket-list.html">Tickets</a>
+    </div>
+ 
+    <div class="nav-item">
+      <i class="fa-solid fa-chart-line"></i>
+      <a href="reports.html">Reports</a>
+    </div>
+ 
+    <div class="nav-item">
+      <i class="fa-solid fa-circle-info"></i>
+      <a href="about.html">About</a>
+    </div>
+  </aside>
+ 
+  <!-- ================= Main ================= -->
+  <main class="main">
+    <!-- ================= Top Bar ================= -->
+    <header class="topbar">
+      <!-- Hamburger (Mobile Only) -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+ 
+      <!-- User Info -->
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">G</div>
+        <span id="username">Guest User</span>
+      </div>
+    </header>
+ 
+    <!-- ================= Mobile Menu ================= -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-nav-item active" onclick="showTickets(); toggleMenu()">Tickets</div>
+      <div class="mobile-nav-item" onclick="showReports(); toggleMenu()">Reports</div>
+      <div class="mobile-nav-item" onclick="showAbout(); toggleMenu()">About</div>
+    </div>
+ 
+    <!-- ================= Content ================= -->
+    <section class="content">
+      <h1>All Tickets</h1>
+ 
+      <!-- ================= Controls ================= -->
+      <div class="controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by Number, Description, Opened By, Date"
+            aria-label="Search tickets"
+          />  
+        </div>
+ 
+        <select id="priorityFilter" aria-label="Priority filter">
+          <option value="">All Priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+ 
+        <select id="stateFilter" aria-label="State filter">
+          <option value="">All States</option>
+          <option value="Open">Open</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Closed">Closed</option>
+          <option value="Draft">Draft</option>
+        </select>
+ 
+        <button class="create-btn" onclick="window.location.href='create.html'">
+          + Create Ticket
+        </button>
+      </div>
+ 
+      <!-- ================= Ticket Table ================= -->
+      <div id="tableContainer"></div>
+    </section>
+  </main>
+ 
+  <!-- ================= JavaScript ================= -->
+  <script src="./ticket-list.js"></script>
+</body>
+</html>
